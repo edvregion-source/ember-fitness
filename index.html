@@ -343,6 +343,37 @@ textarea.fld{resize:none}
 .pick .pk small{color:var(--muted);font-size:13px}
 .two2{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 
+
+/* pustaka gerakan */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin:14px 0 4px}
+.seg button{height:42px;border-radius:18px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:#140a0c}
+.exth{width:56px;height:56px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#3a1219,#140a0c);padding:2px;flex:none;display:block}
+.chev{color:var(--faint);display:grid;place-items:center}
+.sheet.tall{max-height:92%}
+.exstage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a1520 0%,#1a0a0e 55%,#0b0507 100%);border:1px solid var(--line);aspect-ratio:4/3}
+.exstage svg{display:block;width:100%;height:100%}
+.exlabel{position:absolute;left:14px;top:12px;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff}
+.excap{position:absolute;right:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.5)}
+.exctl{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:12px}
+.exctl .btn{height:48px}
+.exseek{display:flex;align-items:center;gap:10px;margin-top:12px}
+.exseek input[type=range]{flex:1;accent-color:#ff6a3d;height:28px}
+.exseek .fchip{flex:none}
+.mchips small{display:block;color:var(--muted);font-size:12.5px;margin:6px 0 6px}
+.mchips>div{display:flex;flex-wrap:wrap;gap:8px}
+.mchip{padding:7px 13px;border-radius:20px;font-size:13px;font-weight:600}
+.mchip.pri{background:rgba(255,59,59,.2);color:#ff9d8f;border:1px solid rgba(255,59,59,.55)}
+.mchip.sec{background:rgba(255,138,92,.12);color:#ffc2a8;border:1px solid rgba(255,138,92,.35)}
+.mchip.none{background:var(--card);color:var(--faint);border:1px solid var(--line)}
+.exsteps{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:10px;color:#ece6e8;line-height:1.45}
+.exsteps li::marker{color:#ff6a3d;font-weight:700}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.exbox{padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.exbox b{display:block;font-size:13px;color:#ff9a6a;margin-bottom:4px}
+.exbox p{font-size:13.5px;line-height:1.4;color:#ece6e8}
+.exmis{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;color:#ece6e8;line-height:1.45}
+.exmis li::marker{color:#ff6a3d}
 /* layar awal */
 .brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin:clamp(40px,12vh,110px) 0 34px;text-align:center}
 .brand .logo{width:92px;height:92px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#ff7a45,#d63a12);box-shadow:0 16px 44px rgba(240,72,31,.45);color:#fff}
@@ -452,6 +483,7 @@ var I={
  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>',
  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
  history:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/>',
+ replay:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>',
  drum:'<path d="M14.5 4.5a4.5 4.5 0 0 1 5 5c-.6 2.4-3 3.6-5.2 3.2L8 19.2a2 2 0 0 1-3-3l6.3-6.3c-.4-2.2.8-4.6 3.2-5.4z"/>'
 };
 var ic=function(n,s){s=s||22;return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>'};
@@ -510,7 +542,7 @@ function seed(){
   return L;
 }
 var state={goal:700,name:'Raka',targets:{strength:40,cardio:45,mobility:30},log:seed(),view:'home',sel:TODAY,filter:'all',q:'',resetArm:false};
-state.body={entries:{},goalW:null,goalBf:null};state.protein={};state.pgoal=100;state.stab='latihan';
+state.body={entries:{},goalW:null,goalBf:null};state.protein={};state.pgoal=100;state.stab='latihan';state.lmode='paket';state.lgroup='all';
 state.updatedAt=null;state.forgot=0;state.forgotEmail='';
 state.cid=null;state.dtab='progress';state.ctab='program';state.draft='';state.signRole='client';state.authStep='welcome';state.calM=new Date(TODAY_D.getFullYear(),TODAY_D.getMonth(),1);state.calSel=TODAY;state.leaveArm=false;state.rmArm=false;state.stick=false;state.delArm=null;
 try{
@@ -816,13 +848,253 @@ function statsHTML(){
   return '<h1 class="title">Progres</h1><p class="page-sub">'+sub+'</p><div class="chips">'+tabs+'</div>'+body;
 }
 
+
+/* ---------- pustaka gerakan: animasi rangka 2D ----------
+   Setiap gerakan = dua pose (awal & akhir) berisi sudut sendi. Mesin menghitung posisi sendi
+   (forward kinematics) lalu menggambar tubuh, otot aktif (merah), dan alat. Ini animasi rangka sungguhan,
+   bukan gambar diam yang digeser. Field glb/clip disiapkan untuk aset 3D (GLB) yang ditambahkan kelak. */
+var MUSCLE={quads:'Paha depan',hams:'Paha belakang',glutes:'Bokong',calves:'Betis',chest:'Dada',lats:'Punggung lebar',midback:'Punggung tengah',delts:'Bahu',biceps:'Biseps',triceps:'Triseps',core:'Perut (core)',lowback:'Punggung bawah',forearms:'Lengan bawah',traps:'Trapezius'};
+var EXG=[['all','Semua'],['kaki','Kaki'],['dada','Dada'],['punggung','Punggung'],['bahu','Bahu'],['lengan','Lengan'],['core','Core']];
+var EXGL={kaki:'Kaki',dada:'Dada',punggung:'Punggung',bahu:'Bahu',lengan:'Lengan',core:'Core'};
+var FL='#9a9094',FD='#c9c0c3',PADC='#5c1c27',MACH='#4a2a30';
+function ln(x1,y1,x2,y2,w,c,o){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(o?' opacity="'+o+'"':'')+'/>'}
+function cc(x,y,r,f,st){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+f+'"'+(st?' stroke="'+st+'" stroke-width="1.5"':'')+'/>'}
+var EX=[
+ {id:'squat',name:'Squat',g:'kaki',lv:'Menengah',pri:['quads','glutes'],sec:['hams','core','lowback','calves'],floor:213,
+  A:{an:'ankle',ax:140,ay:208,thigh:90,shin:90,torso:-90,neck:-90,uarm:100,farm:-80,foot:0},
+  B:{an:'ankle',ax:140,ay:208,thigh:12,shin:110,torso:-52,neck:-62,uarm:100,farm:-80,foot:0},
+  steps:['Berdiri selebar bahu, ujung kaki sedikit mengarah keluar, batang barbel di punggung atas.','Tarik napas dan kencangkan perut. Dorong pinggul ke belakang lalu turun seperti hendak duduk.','Turun sampai paha sejajar lantai, selama punggung tetap lurus dan tumit menempel.','Dorong lantai dengan seluruh telapak kaki dan berdiri sambil mengembuskan napas.'],
+  start:'Berdiri tegak, barbel di punggung atas, perut kencang.',end:'Paha sejajar lantai, lutut searah ujung kaki, punggung tetap lurus.',
+  mistakes:['Lutut masuk ke dalam saat naik.','Tumit terangkat dari lantai.','Punggung membungkuk di titik terendah.'],glb:null,clip:null,
+  props:function(J){return ['',cc(J.shoulder[0]-6,J.shoulder[1]-4,13,'#7d7276',FD)+cc(J.shoulder[0]-6,J.shoulder[1]-4,4,'#2a2224')]}},
+ {id:'legpress',name:'Leg Press',g:'kaki',lv:'Pemula',pri:['quads','glutes'],sec:['hams','calves'],floor:205,
+  A:{an:'hip',ax:95,ay:172,thigh:-62,shin:28,torso:-125,neck:-125,uarm:80,farm:10,foot:-62},
+  B:{an:'hip',ax:95,ay:172,thigh:-38,shin:-30,torso:-125,neck:-125,uarm:80,farm:10,foot:-120},
+  steps:['Duduk bersandar penuh, letakkan kaki selebar bahu di tengah platform.','Lepas kunci pengaman, turunkan platform dengan terkendali sampai lutut sekitar 90 derajat.','Dorong platform memakai seluruh telapak kaki tanpa mengunci lutut.','Kembali turun perlahan, jangan biarkan pinggul terangkat.'],
+  start:'Lutut menekuk sekitar 90 derajat, punggung dan pinggul menempel bantalan.',end:'Kaki hampir lurus, lutut tidak dikunci.',
+  mistakes:['Pinggul terangkat dari bantalan.','Lutut dikunci penuh di atas.','Lutut masuk ke dalam.','Turun terlalu dalam sampai punggung bawah melengkung.'],glb:null,clip:null,
+  props:function(J){var d=[J.ankle[0]-J.knee[0],J.ankle[1]-J.knee[1]],l=Math.hypot(d[0],d[1]),u=[d[0]/l,d[1]/l],n=[-u[1],u[0]],c=[J.ankle[0]+u[0]*9,J.ankle[1]+u[1]*9];
+    var bk=[J.hip[0]-J.shoulder[0],J.hip[1]-J.shoulder[1]],bl=Math.hypot(bk[0],bk[1]),bu=[bk[0]/bl,bk[1]/bl],bn=[bu[1],-bu[0]];
+    return [ln(J.hip[0]-10,J.hip[1]+17,J.hip[0]+28,J.hip[1]+17,9,MACH)+ln(J.shoulder[0]-bn[0]*17-bu[0]*12,J.shoulder[1]-bn[1]*17-bu[1]*12,J.hip[0]-bn[0]*17,J.hip[1]-bn[1]*17,9,MACH)+ln(J.hip[0]+22,J.hip[1]+26,J.ankle[0]+u[0]*60,J.ankle[1]+u[1]*60,3,FL,.45),
+      ln(c[0]-n[0]*34,c[1]-n[1]*34,c[0]+n[0]*34,c[1]+n[1]*34,8,PADC)+ln(c[0]-n[0]*34,c[1]-n[1]*34,c[0]+n[0]*34,c[1]+n[1]*34,2,FL)]}},
+ {id:'legext',name:'Leg Extension',g:'kaki',lv:'Pemula',pri:['quads'],sec:[],floor:205,
+  A:{an:'hip',ax:110,ay:150,thigh:-2,shin:88,torso:-96,neck:-96,uarm:70,farm:30,foot:-2},
+  B:{an:'hip',ax:110,ay:150,thigh:-2,shin:-8,torso:-96,neck:-96,uarm:70,farm:30,foot:-98},
+  steps:['Atur mesin agar lutut sejajar sumbu putar dan bantalan berada di atas pergelangan kaki.','Duduk menempel sandaran, pegang handle di sisi.','Luruskan lutut sampai hampir lurus sambil mengencangkan paha depan, tahan sebentar.','Turunkan perlahan sampai lutut sekitar 90 derajat.'],
+  start:'Lutut menekuk sekitar 90 derajat, punggung menempel sandaran.',end:'Kaki lurus ke depan, paha depan mengencang.',
+  mistakes:['Menghentak beban naik.','Mengunci lutut dengan keras.','Beban terlalu berat sehingga pinggul terangkat.'],glb:null,clip:null,
+  props:function(J){var pad=[J.ankle[0]-(J.ankle[0]-J.knee[0])*.12,J.ankle[1]-(J.ankle[1]-J.knee[1])*.12];
+    return [ln(J.hip[0]-22,J.hip[1]+16,J.knee[0]-6,J.hip[1]+16,10,MACH)+ln(J.shoulder[0]-14,J.shoulder[1]-6,J.hip[0]-14,J.hip[1]+8,9,MACH),
+      ln(J.knee[0]-4,J.knee[1]+2,pad[0],pad[1]+3,3,FL,.7)+cc(pad[0]+2,pad[1]+3,7.5,PADC,FL)]}},
+ {id:'legcurl',name:'Leg Curl (Tengkurap)',g:'kaki',lv:'Pemula',pri:['hams'],sec:['calves','glutes'],floor:205,
+  A:{an:'hip',ax:150,ay:162,thigh:180,shin:180,torso:-4,neck:-24,uarm:75,farm:35,foot:90},
+  B:{an:'hip',ax:150,ay:162,thigh:180,shin:-75,torso:-4,neck:-24,uarm:75,farm:35,foot:20},
+  steps:['Telungkup di bangku, lutut tepat di tepi bangku, bantalan di atas tumit.','Pegang handle, kencangkan perut dan jaga pinggul tetap menempel.','Tekuk lutut dan tarik tumit ke arah bokong, tahan sebentar.','Turunkan perlahan sampai kaki hampir lurus.'],
+  start:'Kaki lurus ke belakang, pinggul menempel bangku.',end:'Lutut menekuk 90 derajat atau lebih, paha belakang mengencang.',
+  mistakes:['Pinggul terangkat dari bangku.','Mengayun beban memakai badan.','Tidak menurunkan kaki sampai hampir lurus.'],glb:null,clip:null,
+  props:function(J){var by=J.hip[1]+15;return [ln(J.knee[0]-3,by,J.shoulder[0]+22,by,11,MACH)+ln(J.knee[0]+8,by+6,J.knee[0]+8,205,4,FL,.6)+ln(J.shoulder[0]+14,by+6,J.shoulder[0]+14,205,4,FL,.6),cc(J.ankle[0],J.ankle[1]+7,6.5,PADC,FL)]}},
+ {id:'rdl',name:'Romanian Deadlift',g:'kaki',lv:'Menengah',pri:['hams','glutes'],sec:['lowback','forearms','traps'],floor:213,
+  A:{an:'ankle',ax:150,ay:208,thigh:85,shin:95,torso:-90,neck:-90,uarm:90,farm:90,foot:0},
+  B:{an:'ankle',ax:150,ay:208,thigh:60,shin:100,torso:-22,neck:-50,uarm:90,farm:90,foot:0},
+  steps:['Berdiri selebar pinggul, barbel di depan paha, lutut sedikit menekuk.','Dorong pinggul ke belakang, biarkan barbel menyusuri paha dan tulang kering.','Turun sampai paha belakang terasa teregang, punggung tetap lurus.','Dorong pinggul ke depan untuk berdiri tegak sambil mengencangkan bokong.'],
+  start:'Berdiri tegak, barbel di depan paha, bahu ditarik ke belakang.',end:'Badan condong sekitar 70 derajat, barbel di bawah lutut, punggung lurus.',
+  mistakes:['Punggung membulat saat turun.','Barbel menjauh dari tubuh.','Lutut terlalu menekuk sehingga jadi squat.','Mengangkat dengan punggung, bukan pinggul.'],glb:null,clip:null,
+  props:function(J){return ['',cc(J.wrist[0],J.wrist[1],13,'#7d7276',FD)+cc(J.wrist[0],J.wrist[1],4,'#2a2224')]}},
+ {id:'bench',name:'Bench Press',g:'dada',lv:'Menengah',pri:['chest','triceps'],sec:['delts'],floor:188,
+  A:{an:'hip',ax:190,ay:160,thigh:-32,shin:80,torso:180,neck:180,uarm:-90,farm:-90,foot:0},
+  B:{an:'hip',ax:190,ay:160,thigh:-32,shin:80,torso:180,neck:180,uarm:45,farm:-92,foot:0},
+  steps:['Berbaring di bangku, mata sejajar barbel, kaki menapak lantai, bahu ditarik ke belakang.','Pegang barbel sedikit lebih lebar dari bahu dan angkat dari rak dengan lengan lurus.','Turunkan barbel terkendali ke dada bagian bawah.','Dorong ke atas sampai lengan lurus di atas bahu.'],
+  start:'Lengan lurus, barbel tepat di atas bahu.',end:'Barbel menyentuh dada bagian bawah, siku sekitar 45 derajat dari badan.',
+  mistakes:['Pantat terangkat dari bangku.','Siku melebar 90 derajat dari badan.','Barbel memantul di dada.','Pergelangan tangan menekuk ke belakang.'],glb:null,clip:null,
+  props:function(J){var by=J.hip[1]+17;return [ln(J.shoulder[0]-26,by,J.hip[0]+22,by,12,MACH)+ln(J.shoulder[0]-20,by+6,J.shoulder[0]-20,188,4,FL,.6)+ln(J.hip[0]+16,by+6,J.hip[0]+16,188,4,FL,.6),cc(J.wrist[0],J.wrist[1],12,'#7d7276',FD)+cc(J.wrist[0],J.wrist[1],3.5,'#2a2224')]}},
+ {id:'latpd',name:'Lat Pulldown',g:'punggung',lv:'Pemula',pri:['lats'],sec:['biceps','midback','forearms'],floor:206,ext:[[150,10]],
+  A:{an:'hip',ax:140,ay:160,thigh:-8,shin:88,torso:-96,neck:-96,uarm:-78,farm:-85,foot:-2},
+  B:{an:'hip',ax:140,ay:160,thigh:-8,shin:88,torso:-100,neck:-100,uarm:108,farm:-60,foot:-2},
+  steps:['Atur bantalan paha agar paha terkunci, duduk dengan dada membusung.','Pegang bar lebih lebar dari bahu dengan lengan lurus ke atas.','Tarik bar ke arah dada bagian atas dengan menarik siku ke bawah dan ke belakang.','Tahan sebentar lalu kembalikan bar perlahan sampai lengan lurus.'],
+  start:'Lengan lurus ke atas memegang bar, punggung sedikit condong ke belakang.',end:'Bar di dada bagian atas, siku turun ke samping badan.',
+  mistakes:['Mengayun badan untuk membantu menarik.','Menarik bar ke belakang leher.','Bahu terangkat ke arah telinga.','Beban terlalu berat sehingga lengan yang bekerja.'],glb:null,clip:null,
+  props:function(J){var px=J.wrist[0]+1;return [ln(J.hip[0]-22,J.hip[1]+16,J.hip[0]+8,J.hip[1]+16,10,MACH)+ln(px-8,12,px+30,12,3,FL,.5)+ln(px,12,J.wrist[0],J.wrist[1],2.5,FL,.8)+cc(px,12,6,'#5a4e52',FD),ln(J.knee[0]-16,J.knee[1]-12,J.knee[0]+8,J.knee[1]-12,7,PADC)+cc(J.wrist[0],J.wrist[1],4.5,FD)]}},
+ {id:'row',name:'Seated Cable Row',g:'punggung',lv:'Pemula',pri:['midback','lats'],sec:['biceps','delts','forearms'],floor:195,ext:[[300,120]],
+  A:{an:'hip',ax:120,ay:160,thigh:-12,shin:25,torso:-72,neck:-80,uarm:25,farm:10,foot:-70},
+  B:{an:'hip',ax:120,ay:160,thigh:-12,shin:25,torso:-90,neck:-90,uarm:150,farm:0,foot:-70},
+  steps:['Duduk dengan kaki menapak, lutut sedikit menekuk, punggung lurus.','Pegang handle dengan lengan lurus ke depan, badan boleh sedikit condong.','Tarik handle ke arah perut sambil menjepit tulang belikat.','Tahan sebentar lalu kembalikan perlahan sampai lengan lurus.'],
+  start:'Lengan lurus ke depan, badan sedikit condong, punggung lurus.',end:'Handle di perut, siku di belakang badan, tulang belikat menjepit.',
+  mistakes:['Punggung membungkuk.','Mengayun badan ke belakang.','Bahu terangkat ke telinga.','Menarik hanya dengan lengan tanpa melibatkan punggung.'],glb:null,clip:null,
+  props:function(J){return [ln(J.hip[0]-24,J.hip[1]+16,J.hip[0]+10,J.hip[1]+16,10,MACH)+ln(J.ankle[0]+12,J.ankle[1]-30,J.ankle[0]+12,J.ankle[1]+20,7,MACH)+cc(300,120,6,'#5a4e52',FD),ln(J.wrist[0],J.wrist[1],300,120,2.5,FL,.8)+ln(J.wrist[0]-4,J.wrist[1]-5,J.wrist[0]-4,J.wrist[1]+5,4,FD)]}},
+ {id:'shoulderpress',name:'Shoulder Press',g:'bahu',lv:'Menengah',pri:['delts','triceps'],sec:['traps','core'],floor:206,
+  A:{an:'hip',ax:130,ay:160,thigh:-3,shin:88,torso:-93,neck:-93,uarm:75,farm:-90,foot:-2},
+  B:{an:'hip',ax:130,ay:160,thigh:-3,shin:88,torso:-93,neck:-93,uarm:-80,farm:-85,foot:-2},
+  steps:['Duduk bersandar tegak, pegang dumbbell setinggi bahu dengan siku sekitar 90 derajat.','Kencangkan perut, jaga punggung tetap menempel sandaran.','Dorong dumbbell lurus ke atas sampai lengan hampir lurus.','Turunkan perlahan ke setinggi bahu.'],
+  start:'Dumbbell di sisi bahu, siku menekuk sekitar 90 derajat.',end:'Lengan lurus di atas kepala tanpa mengunci siku.',
+  mistakes:['Punggung melengkung ke belakang.','Siku terlalu ke depan atau ke belakang.','Mengunci siku di atas.','Beban terlalu berat sehingga badan mengayun.'],glb:null,clip:null,
+  props:function(J){return [ln(J.shoulder[0]-14,J.shoulder[1]-8,J.hip[0]-14,J.hip[1]+8,9,MACH)+ln(J.hip[0]-22,J.hip[1]+16,J.hip[0]+8,J.hip[1]+16,10,MACH),cc(J.wrist[0],J.wrist[1]-2,9,'#7d7276',FD)+cc(J.wrist[0],J.wrist[1]-2,3,'#2a2224')]}},
+ {id:'curl',name:'Bicep Curl',g:'lengan',lv:'Pemula',pri:['biceps'],sec:['forearms','delts'],floor:213,
+  A:{an:'ankle',ax:150,ay:208,thigh:90,shin:90,torso:-90,neck:-90,uarm:92,farm:92,foot:0},
+  B:{an:'ankle',ax:150,ay:208,thigh:90,shin:90,torso:-90,neck:-90,uarm:80,farm:-78,foot:0},
+  steps:['Berdiri tegak, dumbbell di sisi badan, telapak tangan menghadap ke depan.','Tempelkan siku ke sisi badan dan jaga agar tidak bergerak.','Tekuk siku, bawa dumbbell ke arah bahu sambil mengencangkan biseps.','Tahan sebentar lalu turunkan perlahan sampai lengan lurus.'],
+  start:'Lengan lurus ke bawah, siku menempel sisi badan.',end:'Dumbbell di depan bahu, biseps mengencang penuh.',
+  mistakes:['Mengayun badan untuk mengangkat beban.','Siku maju ke depan.','Tidak menurunkan sampai lengan lurus.','Bahu terangkat.'],glb:null,clip:null,
+  props:function(J){return ['',cc(J.wrist[0],J.wrist[1],9,'#7d7276',FD)+cc(J.wrist[0],J.wrist[1],3,'#2a2224')]}},
+ {id:'pushdown',name:'Tricep Pushdown',g:'lengan',lv:'Pemula',pri:['triceps'],sec:['forearms','core'],floor:213,ext:[[172,8]],
+  A:{an:'ankle',ax:150,ay:208,thigh:90,shin:90,torso:-86,neck:-88,uarm:92,farm:-15,foot:0},
+  B:{an:'ankle',ax:150,ay:208,thigh:90,shin:90,torso:-86,neck:-88,uarm:92,farm:88,foot:0},
+  steps:['Berdiri dekat mesin kabel, pegang tali atau bar, siku menempel ke sisi badan.','Mulai dengan siku sekitar 90 derajat, badan tegak.','Dorong ke bawah sampai lengan lurus sambil mengencangkan triseps.','Naikkan perlahan sampai siku kembali 90 derajat tanpa menggerakkan siku.'],
+  start:'Siku menempel badan dan menekuk sekitar 90 derajat.',end:'Lengan lurus ke bawah, triseps mengencang.',
+  mistakes:['Siku melebar atau terangkat.','Badan membungkuk menekan beban.','Bahu terangkat.','Menghentak beban turun.'],glb:null,clip:null,
+  props:function(J){var px=J.shoulder[0]+18;return [ln(px,8,px,213,3,FL,.35)+cc(px,8,6.5,'#5a4e52',FD),ln(px,8,J.wrist[0]+3,J.wrist[1],2.5,FL,.85)+cc(J.wrist[0]+3,J.wrist[1],4.5,FD)]}},
+ {id:'plank',name:'Plank',g:'core',lv:'Pemula',pri:['core'],sec:['delts','glutes','quads'],floor:215,
+  A:{an:'elbow',ax:110,ay:208,thigh:162,shin:178,torso:-18,neck:-14,uarm:90,farm:0,foot:150},
+  B:{an:'elbow',ax:110,ay:208,thigh:170,shin:170,torso:-10,neck:-14,uarm:90,farm:0,foot:105},
+  steps:['Telungkup, letakkan siku tepat di bawah bahu, lengan bawah sejajar.','Angkat pinggul dan lutut sampai badan membentuk satu garis lurus dari kepala ke tumit.','Kencangkan perut dan bokong, pandangan ke lantai.','Tahan 20 sampai 60 detik sambil bernapas normal, lalu turun dengan terkendali.'],
+  start:'Bertumpu pada siku dan lutut (posisi masuk).',end:'Badan lurus dari kepala sampai tumit. Tahan di posisi ini.',
+  mistakes:['Pinggul turun sehingga punggung bawah melengkung.','Pinggul terlalu naik.','Menahan napas.','Leher menunduk atau mendongak.'],glb:null,clip:null,
+  props:function(J){return [ln(J.elbow[0]-70,213,J.wrist[0]+40,213,3,FL,.3),'']}}
+];
+var EXBY={};EX.forEach(function(e){EXBY[e.id]=e});
+
+function vec(l,d){var r=d*Math.PI/180;return [l*Math.cos(r),l*Math.sin(r)]}
+function va(a,b){return [a[0]+b[0],a[1]+b[1]]}
+function vs(a,b){return [a[0]-b[0],a[1]-b[1]]}
+function vl(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function solveJ(P){
+  var th=vec(46,P.thigh),sh=vec(46,P.shin),to=vec(62,P.torso),ua=vec(33,P.uarm),fa=vec(31,P.farm),hip;
+  if(P.an==='ankle')hip=vs(vs([P.ax,P.ay],sh),th);
+  else if(P.an==='elbow')hip=vs(vs([P.ax,P.ay],ua),to);
+  else hip=[P.ax,P.ay];
+  var knee=va(hip,th),ankle=va(knee,sh),shoulder=va(hip,to),elbow=va(shoulder,ua),wrist=va(elbow,fa);
+  return {hip:hip,knee:knee,ankle:ankle,toe:va(ankle,vec(15,P.foot==null?P.shin-90:P.foot)),shoulder:shoulder,elbow:elbow,wrist:wrist,head:va(shoulder,vec(24,P.neck==null?P.torso:P.neck))};
+}
+function lerpPose(A,B,p){var o={an:A.an};for(var k in A){if(k!=='an'&&typeof A[k]==='number')o[k]=A[k]+(B[k]-A[k])*p}return o}
+function limbP(a,b,r1,r2,cls,extra){
+  var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+  function f(n){return n.toFixed(1)}
+  return '<g '+cls+'><path d="M'+f(a[0]+nx*r1)+' '+f(a[1]+ny*r1)+'L'+f(b[0]+nx*r2)+' '+f(b[1]+ny*r2)+'L'+f(b[0]-nx*r2)+' '+f(b[1]-ny*r2)+'L'+f(a[0]-nx*r1)+' '+f(a[1]-ny*r1)+'Z"'+(extra||'')+'/><circle cx="'+f(a[0])+'" cy="'+f(a[1])+'" r="'+r1+'"'+(extra||'')+'/><circle cx="'+f(b[0])+'" cy="'+f(b[1])+'" r="'+r2+'"'+(extra||'')+'/></g>';
+}
+var BODY=' fill="url(#exb)" stroke="rgba(255,255,255,.34)" stroke-width="1.1"';
+function nrm(a,b,rule){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;return rule==='t'?[-dy,dx]:[dy,-dx]}
+function hlCap(a,b,r1,r2,rule,off,col,al){
+  var n=nrm(a,b,rule),o=[n[0]*off,n[1]*off];
+  return limbP([a[0]+o[0],a[1]+o[1]],[b[0]+o[0],b[1]+o[1]],r1,r2,'fill="'+col+'" fill-opacity="'+al+'"');
+}
+function muscleSVG(key,J,col,al){
+  var T=function(t0,t1){return [vl(J.hip,J.shoulder,t0),vl(J.hip,J.shoulder,t1)]};
+  switch(key){
+   case 'quads':return hlCap(J.hip,J.knee,9,6.4,'l',4,col,al);
+   case 'hams':return hlCap(J.hip,J.knee,9,6.4,'l',-4,col,al);
+   case 'glutes':var nt=nrm(J.hip,J.shoulder,'t');return '<circle cx="'+(J.hip[0]-nt[0]*5).toFixed(1)+'" cy="'+(J.hip[1]-nt[1]*5).toFixed(1)+'" r="10.5" fill="'+col+'" fill-opacity="'+al+'"/>';
+   case 'calves':return hlCap(J.knee,J.ankle,6.4,4,'l',-3.2,col,al);
+   case 'chest':var c=T(.5,.97);return hlCap(c[0],c[1],8.5,10,'t',4,col,al);
+   case 'lats':var l=T(.38,.88);return hlCap(l[0],l[1],8,8.5,'t',-4,col,al);
+   case 'midback':var m=T(.52,.95);return hlCap(m[0],m[1],8,8.5,'t',-3.5,col,al);
+   case 'core':var o=T(.08,.55);return hlCap(o[0],o[1],8,9,'t',3,col,al);
+   case 'lowback':var w=T(.05,.45);return hlCap(w[0],w[1],7.5,8,'t',-3.5,col,al);
+   case 'delts':return '<circle cx="'+J.shoulder[0].toFixed(1)+'" cy="'+J.shoulder[1].toFixed(1)+'" r="9" fill="'+col+'" fill-opacity="'+al+'"/>';
+   case 'traps':var tp=vl(J.shoulder,J.head,.35);return '<circle cx="'+tp[0].toFixed(1)+'" cy="'+tp[1].toFixed(1)+'" r="7" fill="'+col+'" fill-opacity="'+al+'"/>';
+   case 'biceps':return hlCap(J.shoulder,J.elbow,5.4,4.8,'l',3,col,al);
+   case 'triceps':return hlCap(J.shoulder,J.elbow,5.4,4.8,'l',-3.2,col,al);
+   case 'forearms':return hlCap(J.elbow,J.wrist,4.6,3.6,'l',0,col,al);
+  }return '';
+}
+function hlFor(ex,keys){
+  var out='';
+  keys.forEach(function(k){out+=muscleSVG(k,ex._J,ex._col,ex._al)});
+  return out;
+}
+function figureSVG(ex,J){
+  function H(keys,col,al){return keys.map(function(k){return muscleSVG(k,J,col,al)}).join('')}
+  var P='#ff3b3b',S='#ff8a5c';
+  function hl(keys){return H(keys.filter(function(k){return ex.pri.indexOf(k)>-1}),P,.86)+H(keys.filter(function(k){return ex.sec.indexOf(k)>-1}),S,.5)}
+  var s='';
+  var PR=ex.props(J);s+=PR[0];
+  s+=limbP(J.hip,J.knee,12,8.6,BODY)+hl(['quads','hams'])+limbP(J.knee,J.ankle,8.2,5.4,BODY)+hl(['calves']);
+  s+=limbP(J.ankle,J.toe,5,3.6,BODY);
+  s+=limbP(J.hip,J.shoulder,12.5,15,BODY)+'<circle cx="'+J.hip[0].toFixed(1)+'" cy="'+J.hip[1].toFixed(1)+'" r="13"'+BODY+'/>'+hl(['glutes','core','lowback','lats','midback','chest']);
+  s+=limbP(J.shoulder,J.head,5.5,5,BODY)+'<circle cx="'+J.head[0].toFixed(1)+'" cy="'+J.head[1].toFixed(1)+'" r="11"'+BODY+'/>';
+  s+=limbP(J.shoulder,J.elbow,7.4,5.8,BODY)+hl(['biceps','triceps'])+limbP(J.elbow,J.wrist,5.8,4.4,BODY)+hl(['forearms'])+'<circle cx="'+J.wrist[0].toFixed(1)+'" cy="'+J.wrist[1].toFixed(1)+'" r="4.6"'+BODY+'/>';
+  s+='<circle cx="'+J.shoulder[0].toFixed(1)+'" cy="'+J.shoulder[1].toFixed(1)+'" r="9"'+BODY+'/>'+hl(['delts','traps']);
+  s+=PR[1];
+  return s;
+}
+function exCam(ex){
+  var pts=[],i;
+  [ex.A,ex.B].forEach(function(P){var J=solveJ(P);for(var k in J)pts.push(J[k])});
+  (ex.ext||[]).forEach(function(q){pts.push(q)});
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  pts.forEach(function(q){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]});
+  if(ex.floor+3>y1)y1=ex.floor+3;
+  x0-=24;x1+=24;y0-=20;y1+=4;
+  var w=x1-x0,h=y1-y0,sc=Math.min(296/w,200/h,2.1);
+  return {sc:sc,tx:160-(x0+w/2)*sc,ty:228-y1*sc};
+}
+var EXDEFS='<defs><linearGradient id="exb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7b82"/><stop offset="1" stop-color="#5b4c52"/></linearGradient><linearGradient id="exf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".22"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></linearGradient></defs>';
+function exFrame(ex,p){
+  var P=lerpPose(ex.A,ex.B,p),J=solveJ(P),cam=ex._cam||(ex._cam=exCam(ex));
+  return '<g transform="translate('+cam.tx.toFixed(1)+' '+cam.ty.toFixed(1)+') scale('+cam.sc.toFixed(3)+')"><rect x="-600" y="'+(ex.floor+2)+'" width="1400" height="120" fill="url(#exf)"/><line x1="-600" y1="'+(ex.floor+2)+'" x2="900" y2="'+(ex.floor+2)+'" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>'+figureSVG(ex,J)+'</g>';
+}
+function exThumb(ex){
+  var P=ex.B,J=solveJ(P),pts=[];for(var k in J)pts.push(J[k]);
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(function(q){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]});
+  var w=x1-x0,h=y1-y0,sz=Math.max(w,h)+54,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  return '<svg viewBox="'+(cx-sz/2).toFixed(0)+' '+(cy-sz/2).toFixed(0)+' '+sz.toFixed(0)+' '+sz.toFixed(0)+'" width="100%" height="100%" aria-hidden="true">'+EXDEFS+figureSVG(ex,J)+'</svg>';
+}
+
+/* ---------- daftar & detail gerakan ---------- */
+function exListHTML(){
+  var g=state.lgroup,list=EX.filter(function(e){return g==='all'||e.g===g});
+  var chips=EXG.map(function(c){return '<button class="fchip'+(g===c[0]?' on':'')+'" data-act="lgroup" data-id="'+c[0]+'" aria-pressed="'+(g===c[0])+'">'+c[1]+'</button>'}).join('');
+  return '<div class="chips">'+chips+'</div>'+list.map(function(e){
+    return '<div class="row" role="button" tabindex="0" data-act="ex-open" data-id="'+e.id+'"><span class="thumb exth">'+exThumb(e)+'</span><div class="info"><div class="nm">'+esc(e.name)+'</div><div class="mt">'+EXGL[e.g]+' · '+e.lv+' · '+e.pri.map(function(k){return MUSCLE[k]}).join(', ')+'</div></div><span class="chev">'+ic('next',18)+'</span></div>';
+  }).join('');
+}
+var EXA=null;
+function exCycle(t){
+  var T=3.6,u=t%T;function ez(x){return .5-.5*Math.cos(Math.PI*x)}
+  if(u<.5)return 0;if(u<1.8)return ez((u-.5)/1.3);if(u<2.3)return 1;return 1-ez((u-2.3)/1.3);
+}
+function exDraw(){
+  if(!EXA)return;
+  var g=$('#exfig');if(!g)return;
+  g.innerHTML=exFrame(EXA.ex,EXA.p);
+  var r=$('#exscrub');if(r&&document.activeElement!==r)r.value=Math.round(EXA.p*100);
+  var lb=$('#exlabel');if(lb)lb.textContent=EXA.p<.08?'Posisi awal':EXA.p>.92?'Posisi akhir':(EXA.dir>0?'Menuju posisi akhir':'Kembali ke posisi awal');
+}
+function exBtn(){var b=$('#extoggle');if(b&&EXA){b.innerHTML=ic(EXA.paused?'play':'pause',22)+'<span>'+(EXA.paused?'Putar':'Jeda')+'</span>';b.setAttribute('aria-label',EXA.paused?'Putar animasi':'Jeda animasi')}}
+function exLoop(ts){
+  if(!EXA||!$('#exfig')){EXA=null;return}
+  if(!EXA.paused){
+    if(EXA.last!=null)EXA.t+=Math.min(.1,(ts-EXA.last)/1000);
+    var np=exCycle(EXA.t);EXA.dir=np>=EXA.p?1:-1;EXA.p=np;exDraw();
+  }
+  EXA.last=ts;requestAnimationFrame(exLoop);
+}
+function openEx(id){
+  var ex=EXBY[id];if(!ex)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  EXA={ex:ex,t:0,p:0,dir:1,paused:!!reduce,last:null};
+  function chips(keys,cls){return keys.length?keys.map(function(k){return '<span class="mchip '+cls+'">'+MUSCLE[k]+'</span>'}).join(''):'<span class="mchip none">Tidak ada</span>'}
+  mount('<section class="sheet part tall" role="dialog" aria-modal="true" aria-label="'+esc(ex.name)+'"><div class="grab"></div>'+
+   '<div class="sheet-h"><h2>'+esc(ex.name)+'<small>'+EXGL[ex.g]+' · '+ex.lv+'</small></h2><button class="roundbtn" data-act="close" aria-label="Tutup">'+ic('x',20)+'</button></div>'+
+   '<div class="sheet-b"><div class="exstage"><svg id="exstage" viewBox="0 0 320 240" role="img" aria-label="Animasi gerakan '+esc(ex.name)+'">'+EXDEFS+'<g id="exfig"></g></svg><span id="exlabel" class="exlabel">Posisi awal</span><span class="excap">Animasi rangka 2D</span></div>'+
+   '<div class="exctl"><button class="btn primary" id="extoggle" data-act="ex-toggle"></button><button class="btn ghost" data-act="ex-replay">'+ic('replay',20)+'<span>Ulang</span></button></div>'+
+   '<div class="exseek"><button class="fchip" data-act="ex-seek" data-id="0">Awal</button><input id="exscrub" type="range" min="0" max="100" value="0" aria-label="Atur posisi gerakan"><button class="fchip" data-act="ex-seek" data-id="1">Akhir</button></div>'+
+   '<div class="sec"><h3>Otot yang dilatih</h3></div><div class="mchips"><small>Utama</small><div>'+chips(ex.pri,'pri')+'</div><small>Pendukung</small><div>'+chips(ex.sec,'sec')+'</div></div>'+
+   '<div class="sec"><h3>Cara melakukan</h3></div><ol class="exsteps">'+ex.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
+   '<div class="two2"><div class="exbox"><b>Posisi awal</b><p>'+esc(ex.start)+'</p></div><div class="exbox"><b>Posisi akhir</b><p>'+esc(ex.end)+'</p></div></div>'+
+   '<div class="sec"><h3>Kesalahan umum</h3></div><ul class="exmis">'+ex.mistakes.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></section>');
+  exBtn();exDraw();
+  var r=$('#exscrub');
+  if(r)r.addEventListener('input',function(){if(!EXA)return;EXA.paused=true;EXA.p=r.value/100;EXA.dir=1;exBtn();exDraw()});
+  requestAnimationFrame(exLoop);
+}
 function libraryHTML(){
+  var seg='<div class="seg" role="tablist"><button class="'+(state.lmode==='paket'?'on':'')+'" data-act="lmode" data-id="paket" role="tab" aria-selected="'+(state.lmode==='paket')+'">Paket latihan</button><button class="'+(state.lmode==='gerakan'?'on':'')+'" data-act="lmode" data-id="gerakan" role="tab" aria-selected="'+(state.lmode==='gerakan')+'">Gerakan</button></div>';
+  if(state.lmode==='gerakan')return '<h1 class="title">Pustaka</h1><p class="page-sub">'+EX.length+' gerakan dengan animasi dan panduan teknik</p>'+seg+exListHTML();
   var q=state.q.trim().toLowerCase();
   var list=W.filter(function(w){return (state.filter==='all'||w.cat===state.filter)&&(!q||(w.name+' '+w.muscles.join(' ')).toLowerCase().indexOf(q)>-1)});
   var chips=[['all','Semua']].concat(CAT_ORDER.map(function(c){return [c,CATS[c].label]})).map(function(c){
     return '<button class="fchip'+(state.filter===c[0]?' on':'')+'" data-act="filter" data-id="'+c[0]+'" aria-pressed="'+(state.filter===c[0])+'">'+c[1]+'</button>';
   }).join('');
-  return '<h1 class="title">Pustaka</h1><p class="page-sub">'+W.length+' program latihan siap pakai</p>'+
+  return '<h1 class="title">Pustaka</h1><p class="page-sub">'+W.length+' program latihan siap pakai</p>'+seg+
     '<label class="search" for="q">'+ic('search',19)+'<input id="q" type="text" placeholder="Cari latihan atau otot" value="'+esc(state.q)+'" autocomplete="off"></label>'+
     '<div class="chips">'+chips+'</div><div id="lib-list">'+(list.length?list.map(function(w){return wRow(w)}).join(''):'<div class="empty"><b>Tidak ditemukan</b>Coba kata kunci lain.</div>')+'</div>';
 }
@@ -862,7 +1134,7 @@ function allowedViews(){
 function navSpec(){
   var r=role();
   if(r==='trainer')return [['clients','users'],['schedule','cal'],['inbox','chat'],['settings','sliders']];
-  if(r==='client')return [['home','home'],['stats','stats'],['coach','users'],['settings','sliders']];
+  if(r==='client')return [['home','home'],['stats','stats'],['library','book'],['coach','users']];
   return [['home','home'],['stats','stats'],['library','book'],['settings','sliders']];
 }
 function paintNav(){
@@ -909,7 +1181,7 @@ function render(){
   }
   if(state.view==='library'){
     var q=$('#q');
-    q.addEventListener('input',function(){
+    if(q)q.addEventListener('input',function(){
       state.q=q.value;
       var qq=state.q.trim().toLowerCase();
       var list=W.filter(function(w){return (state.filter==='all'||w.cat===state.filter)&&(!qq||(w.name+' '+w.muscles.join(' ')).toLowerCase().indexOf(qq)>-1)});
@@ -932,6 +1204,7 @@ function mount(html,cls){
   requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.scrim,.sheet',root).forEach(function(n){n.classList.add('open')});var f=$('[data-focus]',root);if(f)f.focus()})});
 }
 function closeSheet(){
+  EXA=null;
   var root=$('#sheet-root');
   $$('.scrim,.sheet',root).forEach(function(n){n.classList.remove('open')});
   clearTimeout(closeT);closeT=setTimeout(function(){root.innerHTML=''},330);
@@ -1693,6 +1966,12 @@ document.addEventListener('click',function(e){
     case 's-next':sess.i++;redrawSession();break;
     case 's-prev':if(sess.i>0){sess.i--;redrawSession()}break;
     case 's-finish':var wid=sess.wid;endSession();logWorkout(wid,state.sel);break;
+    case 'lmode':state.lmode=id;render();break;
+    case 'lgroup':state.lgroup=id;render();break;
+    case 'ex-open':openEx(id);break;
+    case 'ex-toggle':if(EXA){EXA.paused=!EXA.paused;if(!EXA.paused)EXA.last=null;exBtn()}break;
+    case 'ex-replay':if(EXA){EXA.t=0;EXA.p=0;EXA.paused=false;EXA.last=null;exBtn();exDraw()}break;
+    case 'ex-seek':if(EXA){EXA.paused=true;EXA.p=+id;EXA.dir=1;exBtn();exDraw()}break;
     case 'auth-go':state.authStep=id;state.forgot=0;render();break;
     case 'auth-role':state.signRole=id;state.authStep='signup';render();break;
     case 'stab':state.stab=id;render();break;
