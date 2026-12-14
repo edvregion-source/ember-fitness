@@ -361,7 +361,7 @@ textarea.fld{resize:none}
 .weltag{flex:1;padding:8px 12px;border-radius:14px;background:rgba(20,10,12,.78);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-weight:700;font-size:14px;line-height:1.25}
 .weltag small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .welbody{padding:18px 20px 28px}
-.welbody h1{font-family:var(--f-display);font-size:30px;line-height:1.08;letter-spacing:-.01em}
+.welbody h1{margin-bottom:22px;font-family:var(--f-display);font-size:32px;line-height:1.08;letter-spacing:-.01em}
 .welbody p{color:var(--muted);margin:10px 0 20px;line-height:1.45}
 
 .exth.sm{width:44px;height:44px;border-radius:14px}
@@ -482,7 +482,28 @@ textarea.fld{resize:none}
 .ach.got .aic{background:linear-gradient(145deg,#ff7a45,#e8431b);color:#fff}
 .ach .ok{color:#ff9a6a}
 /* toast */
-.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#fff;color:#140a0c;font-weight:600;font-size:14px;padding:12px 18px;border-radius:22px;max-width:calc(100% - 40px);z-index:60;transition:opacity .25s,transform .25s;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pf-head{display:flex;justify-content:space-between;align-items:center}
+.pf-top{display:flex;gap:16px;align-items:center;margin-top:16px}
+.pf-av{position:relative;width:104px;height:104px;flex:none}
+.pf-img{width:104px;height:104px;border-radius:50%;border:3px solid var(--red-btn);background:linear-gradient(145deg,#ff6a3d,#7a1626);display:grid;place-items:center;font:700 40px var(--f-display);color:#fff;overflow:hidden;padding:0}
+.pf-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--red-deep);border:2px solid var(--bg);display:grid;place-items:center;pointer-events:none}
+.pf-id{flex:1;min-width:0}
+.pf-id b{display:block;font:700 24px var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-id small{display:block;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-edit{margin-top:10px;width:100%;height:44px;border-radius:22px;border:1.5px solid var(--red-btn);background:rgba(240,72,31,.1);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.pf-card{display:block;width:100%;text-align:left;margin-top:14px;padding:6px 16px 8px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:#fff}
+.pf-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:12px 0 6px}
+.pi{display:inline-grid;place-items:center;color:var(--muted)}.pi.red{color:var(--red)}
+.pf-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--line);text-align:left;color:#fff;font-size:15px}
+.pf-row .k{flex:1;color:rgba(255,255,255,.85);white-space:nowrap}.pf-row .v{color:#fff;text-align:right;font-size:14px}.pf-row .v.sm{font-size:12px;color:var(--muted);max-width:44%}
+.pf-row .ch,.pf-h .ch{color:var(--faint);display:grid}
+.pf-tg{display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0 8px}
+.pf-tg>div{text-align:center;padding:4px 3px;border-left:1px solid var(--line)}.pf-tg>div:first-child{border-left:0}
+.pf-tg b{display:block;margin-top:6px;font-size:18px;line-height:1.15}.pf-tg b em{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--muted)}
+.pf-tg small{display:block;margin-top:6px;font-size:11px;line-height:1.25;color:var(--muted)}
+.pf-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:8px 0 6px;border-radius:24px;border:1.5px solid var(--red-btn);background:rgba(240,72,31,.08);color:var(--red);font-weight:700}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-14px);opacity:0;pointer-events:none;background:rgba(18,10,12,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:500;font-size:13px;line-height:1.35;padding:9px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);max-width:calc(100% - 48px);z-index:60;transition:opacity .25s,transform .25s;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 @media (min-width:560px){.toast{top:56px}}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -550,6 +571,12 @@ var I={
  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
  history:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/>',
  replay:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>',
+ camera:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ sync:'<path d="M20 11a8 8 0 0 0-14-4M4 4v3.5h3.5M4 13a8 8 0 0 0 14 4M20 20v-3.5h-3.5"/>',
+ logout:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
  drum:'<path d="M14.5 4.5a4.5 4.5 0 0 1 5 5c-.6 2.4-3 3.6-5.2 3.2L8 19.2a2 2 0 0 1-3-3l6.3-6.3c-.4-2.2.8-4.6 3.2-5.4z"/>'
 };
 var ic=function(n,s){s=s||22;return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>'};
@@ -608,7 +635,7 @@ function seed(){
   return L;
 }
 var state={goal:700,name:'Raka',targets:{strength:40,cardio:45,mobility:30},log:seed(),view:'home',sel:TODAY,filter:'all',q:'',resetArm:false};
-state.body={entries:{},goalW:null,goalBf:null};state.assess=null;state.protein={};state.pgoal=100;state.stab='latihan';state.lmode='paket';state.lgroup='all';
+state.body={entries:{},goalW:null,goalBf:null};state.assess=null;state.prof={dob:'',sex:'',h:null,photo:''};state.protein={};state.pgoal=100;state.stab='latihan';state.lmode='paket';state.lgroup='all';
 state.updatedAt=null;state.forgot=0;state.forgotEmail='';
 state.cid=null;state.dtab='progress';state.ctab='program';state.draft='';state.signRole='client';state.authStep='welcome';state.calM=new Date(TODAY_D.getFullYear(),TODAY_D.getMonth(),1);state.calSel=TODAY;state.leaveArm=false;state.rmArm=false;state.stick=false;state.delArm=null;
 try{
@@ -619,8 +646,17 @@ function adoptExtra(d){
   state.body=(d&&d.body&&d.body.entries)?d.body:{entries:{},goalW:null,goalBf:null};
   state.protein=(d&&d.protein)||{};state.pgoal=(d&&d.pgoal)||100;
   state.assess=(d&&assessOK(d.assess))?d.assess:null;
+  state.prof=profOK(d&&d.prof);
 }
-function snapshot(){return {goal:state.goal,name:state.name,targets:state.targets,log:state.log,body:state.body,protein:state.protein,pgoal:state.pgoal,assess:state.assess,updatedAt:state.updatedAt}}
+function profOK(p){
+  var o={dob:'',sex:'',h:null,photo:''};if(!p||typeof p!=='object')return o;
+  if(typeof p.dob==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.dob)&&!isNaN(Date.parse(p.dob)))o.dob=p.dob;
+  if(p.sex==='m'||p.sex==='f'||p.sex==='x')o.sex=p.sex;
+  if(typeof p.h==='number'&&p.h>=100&&p.h<=250)o.h=p.h;
+  if(typeof p.photo==='string'&&p.photo.indexOf('data:image/')===0&&p.photo.length<150000)o.photo=p.photo;
+  return o;
+}
+function snapshot(){return {goal:state.goal,name:state.name,targets:state.targets,log:state.log,body:state.body,protein:state.protein,pgoal:state.pgoal,assess:state.assess,prof:state.prof,updatedAt:state.updatedAt}}
 function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
 function save(){state.updatedAt=new Date().toISOString();writeLocal();schedulePush()}
 
@@ -743,7 +779,7 @@ function statsBody(log,goal){
 
 /* ---------- tubuh, protein, capaian, riwayat ---------- */
 var MEAS=[['chest','Dada'],['waist','Pinggang'],['hip','Pinggul'],['arm','Lengan'],['thigh','Paha']];
-function dataOf(){return {log:state.log,goal:state.goal,body:state.body,protein:state.protein,pgoal:state.pgoal,assess:state.assess}}
+function dataOf(){return {log:state.log,goal:state.goal,body:state.body,protein:state.protein,pgoal:state.pgoal,assess:state.assess,prof:state.prof}}
 function num(v){v=String(v==null?'':v).trim().replace(',','.');if(v==='')return null;var n=parseFloat(v);return isNaN(n)?NaN:Math.round(n*10)/10}
 function fmtN(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',',')}
 function bodyList(D){var e=(D.body&&D.body.entries)||{};return Object.keys(e).sort().map(function(k){var o={};for(var f in e[k])o[f]=e[k][f];o.k=k;return o})}
@@ -1375,6 +1411,144 @@ function libraryHTML(){
     '<div class="chips">'+chips+'</div><div id="lib-list">'+(list.length?list.map(function(w){return wRow(w)}).join(''):'<div class="empty"><b>Tidak ditemukan</b>Coba kata kunci lain.</div>')+'</div>';
 }
 
+/* ---------- profil ---------- */
+var MNL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var PF_SEX={m:'Laki-laki',f:'Perempuan',x:'Lainnya'},PFS='';
+function pfSave(){if(role()==='trainer')writeLocal();else save()}
+function ageOf(dob){var d=new Date(dob+'T00:00:00'),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function dobText(dob){if(!dob)return 'Belum diisi';var p=dob.split('-');return (+p[2])+' '+MNL[+p[1]-1]+' '+p[0]+' ('+ageOf(dob)+' tahun)'}
+function curWeight(){var bl=bodyList(dataOf());for(var i=bl.length-1;i>=0;i--){if(bl[i].w!=null)return bl[i].w}return null}
+function pfSexOf(){return state.prof.sex||(state.assess&&state.assess.sex)||''}
+function pfHeightOf(){return state.prof.h||(state.assess&&state.assess.h)||null}
+function roleBoxHTML(){
+  var r=role(),roleBox='';
+  if(session&&P.profile){
+    roleBox='<div class="group"><div class="set"><div class="lb">Peran<small>'+ROLE_LABEL[r]+'</small></div></div>';
+    if(r==='trainer'&&LINK_ON)roleBox+='<div class="set"><div class="lb">Kode undangan<small>Bagikan ke klienmu</small></div><b class="icode">'+esc(P.profile.invite_code||'')+'</b></div>';
+    if(LINK_ON&&r==='client'&&P.profile.trainer_id)roleBox+='<div class="set"><div class="lb">'+esc(P.trainer&&P.trainer.name||'Trainer')+'<small>Trainer kamu</small></div><button class="btn ghost" style="height:42px;padding:0 16px" data-act="leave-trainer">'+(state.leaveArm?'Yakin?':'Lepas')+'</button></div>';
+    roleBox+='</div>';
+  }
+  return roleBox;
+}
+function profileHTML(){
+  var r=role(),p=state.prof,cw=curWeight(),gw=state.body.goalW,sx=pfSexOf(),hh=pfHeightOf(),tg=state.targets;
+  var ini=esc((state.name||'?').trim().charAt(0).toUpperCase()||'?');
+  function row(lab,val,ic0){return '<button class="pf-row" data-act="pf-edit"><span class="pi">'+ic(ic0,20)+'</span><span class="k">'+lab+'</span><span class="v">'+val+'</span><span class="ch">'+ic('next',16)+'</span></button>'}
+  var h='<div class="pf-head"><h1 class="title">Profil</h1>'+(r==='trainer'?'':'<button class="roundbtn" data-act="pf-gear" aria-label="Pengaturan">'+ic('gear',22)+'</button>')+'</div>'+
+    '<div class="pf-top"><div class="pf-av"><button class="pf-img" data-act="pf-photo" aria-label="Ganti foto profil">'+(p.photo?'<img src="'+p.photo+'" alt="Foto profil">':ini)+'</button><span class="pf-cam">'+ic('camera',16)+'</span></div>'+
+    '<div class="pf-id"><b>'+esc(state.name||'Tanpa nama')+'</b><small>'+esc(session&&session.user.email||'Belum masuk akun')+'</small>'+
+    '<button class="pf-edit" data-act="pf-edit">'+ic('sliders',17)+'Edit Profil</button></div></div>'+
+    '<input id="pfile" type="file" accept="image/*" hidden>'+
+    '<div class="pf-card"><div class="pf-h"><span class="pi red">'+ic('user',22)+'</span>Informasi Pribadi</div>'+
+    row('Tanggal Lahir',esc(dobText(p.dob)),'cal')+row('Jenis Kelamin',sx?PF_SEX[sx]:'Belum diisi','users')+row('Tinggi Badan',hh?hh+' cm':'Belum diisi','ruler')+
+    row('Berat Badan Saat Ini',cw!=null?fmtN(cw,1)+' kg':'Belum diisi','scale')+row('Berat Badan Target',gw?fmtN(gw,1)+' kg':'Belum diisi','target')+'</div>';
+  if(r!=='trainer')h+='<button class="pf-card pf-tgc" data-act="pf-target"><div class="pf-h"><span class="pi red">'+ic('target',22)+'</span>Target Fitness<span class="ch" style="margin-left:auto">'+ic('next',16)+'</span></div><div class="pf-tg">'+
+    '<div><span class="pi red">'+ic('scale',24)+'</span><b>'+(gw?fmtN(gw,1)+' kg':'–')+'</b><small>Target Berat Badan</small></div>'+
+    '<div><span class="pi red">'+ic('flame',24)+'</span><b>'+state.goal+'<em> kkal/hari</em></b><small>Target Kalori Terbakar</small></div>'+
+    '<div><span class="pi red">'+ic('dumbbell',24)+'</span><b>'+tg.strength+'<em> mnt/hari</em></b><small>Target Latihan Kekuatan</small></div>'+
+    '<div><span class="pi red">'+ic('bolt',24)+'</span><b>'+tg.cardio+'<em> mnt/hari</em></b><small>Target Kardio</small></div></div></button>';
+  h+='<div class="pf-card"><div class="pf-h"><span class="pi red">'+ic('shield',22)+'</span>Akun dan Keamanan</div>';
+  if(SB_ON&&session){
+    h+='<button class="pf-row" data-act="pf-pw"><span class="pi">'+ic('lock',20)+'</span><span class="k">Ubah Password</span><span class="ch">'+ic('next',16)+'</span></button>';
+    if(r!=='trainer')h+='<button class="pf-row" data-act="syncnow"><span class="pi">'+ic('sync',20)+'</span><span class="k">Sinkronisasi Akun</span><span class="v sm" id="syncst">'+esc(syncInfo.msg||'Tersambung')+'</span><span class="ch">'+ic('next',16)+'</span></button>';
+    h+='<button class="pf-out" data-act="signout">'+ic('logout',20)+'Logout</button></div>';
+  }else h+=acctHTML()+'</div>';
+  return h+(LINK_ON?roleBoxHTML():'');
+}
+function pfPhoto(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){toast('Pilih file gambar');return}
+  var fr=new FileReader();
+  fr.onerror=function(){toast('Foto tidak bisa dibaca')};
+  fr.onload=function(){
+    var im=new Image();
+    im.onerror=function(){toast('Foto tidak bisa dibuka')};
+    im.onload=function(){
+      var S=256,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);
+      x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
+      state.prof.photo=c.toDataURL('image/jpeg',.82);pfSave();toast('Foto profil diperbarui');render();
+    };
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(f);inp.value='';
+}
+function pfSheet(title,sub,body){
+  mount('<section class="sheet part" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="grab"></div>'+
+    '<div class="sheet-h"><h2>'+title+(sub?'<small>'+sub+'</small>':'')+'</h2><button class="roundbtn" data-act="close" aria-label="Tutup">'+ic('x',20)+'</button></div><div class="sheet-b">'+body+'</div></section>');
+}
+function pfField(id,lab,v,u,mode){return '<div class="bf"><label class="fl" for="'+id+'">'+lab+(u?' ('+u+')':'')+'</label><input id="'+id+'" class="fld" type="text" inputmode="'+(mode||'decimal')+'" autocomplete="off" placeholder="–" value="'+(v==null?'':esc(String(v).replace('.',',')))+'"></div>'}
+function pfSexChips(){return ['m','f','x'].map(function(k){return '<button type="button" class="fchip'+(PFS===k?' on':'')+'" data-act="pf-sex" data-id="'+k+'" aria-pressed="'+(PFS===k)+'">'+PF_SEX[k]+'</button>'}).join('')}
+function openProfEdit(){
+  var p=state.prof,cw=curWeight(),gw=state.body.goalW;PFS=pfSexOf();
+  pfSheet('Edit Profil','Isi yang kamu mau, sisanya boleh kosong',
+    '<label class="fl" for="nm">Nama lengkap</label><input id="nm" class="fld" type="text" maxlength="30" autocomplete="off" value="'+esc(state.name)+'">'+
+    '<label class="fl" for="pdob" style="margin-top:14px;display:block">Tanggal lahir</label><input id="pdob" class="fld" type="date" max="'+TODAY+'" value="'+esc(p.dob)+'">'+
+    '<label class="fl" style="margin-top:14px;display:block">Jenis kelamin</label><div class="chips" id="pfsex" style="margin:6px 0 0">'+pfSexChips()+'</div>'+
+    '<div class="bgrid" style="margin-top:14px">'+pfField('ph','Tinggi',pfHeightOf(),'cm','numeric')+pfField('pw0','Berat saat ini',cw,'kg')+pfField('pgw','Berat target',gw,'kg')+'</div>'+
+    (p.photo?'<button class="btn ghost wide" style="margin-top:14px" data-act="pf-rmphoto">Hapus foto profil</button>':'')+
+    '<button class="btn primary wide" style="margin-top:18px" data-act="pf-save">Simpan</button>');
+}
+function saveProfEdit(){
+  var nm=(($('#nm')||{}).value||'').trim();
+  if(!nm){toast('Nama tidak boleh kosong');return}
+  var dob=($('#pdob')||{}).value||'';
+  if(dob&&(dob>TODAY||ageOf(dob)>110)){toast('Cek lagi tanggal lahir');return}
+  var h=num(($('#ph')||{}).value),w=num(($('#pw0')||{}).value),g=num(($('#pgw')||{}).value);
+  if(h!==null&&(isNaN(h)||h<100||h>250)){toast('Tinggi badan 100–250 cm');return}
+  if(w!==null&&(isNaN(w)||w<20||w>300)){toast('Berat saat ini 20–300 kg');return}
+  if(g!==null&&(isNaN(g)||g<20||g>300)){toast('Berat target 20–300 kg');return}
+  state.name=nm;state.prof.dob=dob;state.prof.sex=PFS||'';state.prof.h=h===null?null:Math.round(h);
+  var cw=curWeight();
+  if(w!==null&&w!==cw){var e=state.body.entries[TODAY]||{};e.w=w;state.body.entries[TODAY]=e}
+  state.body.goalW=g===null?null:g;
+  pfSave();
+  if(session&&P.profile)rpc('set_my_name',{p_name:nm}).catch(function(){});
+  closeSheet();toast('Profil tersimpan');render();
+}
+function openTargetEdit(){
+  var tg=state.targets;
+  pfSheet('Target Fitness','Angka target harianmu',
+    '<div class="bgrid">'+pfField('tgw','Berat target',state.body.goalW,'kg')+pfField('tgk','Kalori terbakar',''+state.goal,'kkal/hari','numeric')+pfField('tgs','Latihan kekuatan',tg.strength,'mnt/hari','numeric')+pfField('tgc','Kardio',tg.cardio,'mnt/hari','numeric')+pfField('tgm','Mobilitas',tg.mobility,'mnt/hari','numeric')+'</div>'+
+    '<button class="btn primary wide" style="margin-top:18px" data-act="pf-tsave">Simpan</button>');
+}
+function saveTargetEdit(){
+  var g=num(($('#tgw')||{}).value),k=num(($('#tgk')||{}).value),a=num(($('#tgs')||{}).value),c=num(($('#tgc')||{}).value),m=num(($('#tgm')||{}).value);
+  if(g!==null&&(isNaN(g)||g<20||g>300)){toast('Berat target 20–300 kg');return}
+  if(k===null||isNaN(k)||k<STEP.goal[1]||k>STEP.goal[2]){toast('Kalori terbakar '+STEP.goal[1]+'–'+STEP.goal[2]+' kkal');return}
+  var lim=[['kekuatan',a],['kardio',c],['mobilitas',m]];
+  for(var i=0;i<lim.length;i++){if(lim[i][1]===null||isNaN(lim[i][1])||lim[i][1]<10||lim[i][1]>180){toast('Menit '+lim[i][0]+' 10–180');return}}
+  state.body.goalW=g===null?null:g;state.goal=Math.round(k);state.targets={strength:Math.round(a),cardio:Math.round(c),mobility:Math.round(m)};
+  pfSave();closeSheet();toast('Target tersimpan');render();
+}
+function openPwSheet(){
+  pfSheet('Ubah Password','Minimal 6 karakter',
+    '<label class="fl" for="npw1">Kata sandi baru</label><input id="npw1" class="fld" type="password" autocomplete="new-password">'+
+    '<label class="fl" for="npw2" style="margin-top:14px;display:block">Ulangi kata sandi baru</label><input id="npw2" class="fld" type="password" autocomplete="new-password">'+
+    '<button class="btn primary wide" style="margin-top:18px" data-act="pf-pwsave">Ganti password</button>');
+}
+function savePw(){
+  var a=($('#npw1')||{}).value||'',c=($('#npw2')||{}).value||'';
+  if(a.length<6){toast('Kata sandi minimal 6 karakter');return}
+  if(a!==c){toast('Kedua kata sandi harus sama');return}
+  validToken().then(function(tok){
+    return fetch(sbBase()+'/auth/v1/user',{method:'PUT',headers:hdr(tok),body:JSON.stringify({password:a})}).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(u){
+        if(!r.ok)throw new Error(u.msg||u.message||u.error_description||('Gagal ('+r.status+')'));
+        closeSheet();toast('Kata sandi diganti');
+      });
+    });
+  }).catch(function(e){toast(idErr(e.message))});
+}
+function openGear(){
+  pfSheet('Pengaturan','Kelola data di perangkat ini',
+    '<button class="btn ghost wide" data-act="pf-clear">Hapus semua catatan</button>'+
+    '<button class="btn ghost wide" style="margin-top:10px" data-act="pf-reset">Setel ulang ke data contoh</button>');
+}
+function pfArm(b,fn){
+  if(!b.dataset.arm){b.dataset.arm='1';var t=b.textContent;b.textContent='Yakin? Tekan sekali lagi';setTimeout(function(){if(b&&b.isConnected){delete b.dataset.arm;b.textContent=t}},4000);return}
+  fn();
+}
+
 function settingsHTML(){
   var r=role(),tg=state.targets;
   function st(id,val,unit,lab,sub){
@@ -1411,16 +1585,16 @@ function allowedViews(){
 }
 function navSpec(){
   var r=role();
-  if(!LINK_ON){if(r==='trainer')return [['clients','users'],['library','book'],['settings','sliders']];return [['home','home'],['stats','stats'],['library','book'],['settings','sliders']]}
-  if(r==='trainer')return [['clients','users'],['schedule','cal'],['inbox','chat'],['settings','sliders']];
+  if(!LINK_ON){if(r==='trainer')return [['clients','users'],['library','book'],['settings','user']];return [['home','home'],['stats','stats'],['library','book'],['settings','user']]}
+  if(r==='trainer')return [['clients','users'],['schedule','cal'],['inbox','chat'],['settings','user']];
   if(r==='client')return [['home','home'],['stats','stats'],['library','book'],['coach','users']];
-  return [['home','home'],['stats','stats'],['library','book'],['settings','sliders']];
+  return [['home','home'],['stats','stats'],['library','book'],['settings','user']];
 }
 function paintNav(){
   var nav=$('#nav');
   if(state.view==='role'||state.view==='auth'){nav.style.display='none';return}
   nav.style.display='';
-  var L={home:'Beranda',stats:'Statistik',library:'Pustaka latihan',settings:'Pengaturan',coach:'Trainer',clients:'Klien',schedule:'Jadwal',inbox:'Pesan'};
+  var L={home:'Beranda',stats:'Statistik',library:'Pustaka latihan',settings:'Profil',coach:'Trainer',clients:'Klien',schedule:'Jadwal',inbox:'Pesan'};
   var spec=navSpec(),badge=totalUnread()>0;
   function tab(x){
     var on=x[0]===state.view,dot=((x[0]==='inbox'||x[0]==='coach')&&badge)?'<i class="ndot"></i>':'';
@@ -1451,7 +1625,7 @@ function render(){
   var sc=$('#screen'),top=sc.scrollTop;
   var hadFocus=document.activeElement&&document.activeElement.id==='msgin';
   var other=chatId();if(other)markRead(other);
-  var fn={home:homeHTML,stats:statsHTML,library:libraryHTML,settings:settingsHTML,coach:coachHTML,clients:clientsHTML,schedule:scheduleHTML,inbox:inboxHTML,role:roleHTML,auth:authHTML}[state.view];
+  var fn={home:homeHTML,stats:statsHTML,library:libraryHTML,settings:profileHTML,coach:coachHTML,clients:clientsHTML,schedule:scheduleHTML,inbox:inboxHTML,role:roleHTML,auth:authHTML}[state.view];
   sc.innerHTML=fn();
   var vk=viewKey();
   if(state.stick||(other&&lastView!==vk)){sc.scrollTop=sc.scrollHeight;state.stick=false}
@@ -1484,9 +1658,7 @@ function render(){
     });
   }
   if(state.view==='settings'){
-    var nm=$('#nm');
-    nm.addEventListener('input',function(){state.name=nm.value;if(role()==='trainer')writeLocal();else save()});
-    nm.addEventListener('change',function(){if(session&&P.profile)rpc('set_my_name',{p_name:nm.value}).catch(function(){})});
+    var pf=$('#pfile');if(pf)pf.addEventListener('change',function(){pfPhoto(pf)});
   }
 }
 
@@ -1762,10 +1934,9 @@ function authHTML(){
   return '<div class="wel"><div class="welhero">'+
     '<div class="welbrand"><span class="welmark">'+ic('flame',22)+'</span>Ember Fitness</div>'+
     '<div class="welpic"><img src="'+WELIMG+'" alt="Atlet mengangkat barbel" width="'+620+'" height="'+979+'"></div></div>'+
-    '<div class="weltags"><span class="weltag">Panduan teknik<small>animasi tiap gerakan</small></span><span class="weltag">Program per sesi<small>sesuai levelmu</small></span></div>'+
-    '<div class="welbody"><h1>Bangun tubuh kuat,<br>sesi demi sesi.</h1><p>Nilai kebugaran, ikuti program yang tersusun rapi, dan pantau kemajuanmu.</p>'+
+    '<div class="welbody"><h1>Latihan terarah.<br>Hasil nyata.</h1>'+
     '<button class="btn primary wide" data-act="auth-go" data-id="login">Masuk</button>'+
-    '<button class="btn ghost wide" style="margin-top:10px" data-act="auth-go" data-id="role">Buat akun baru</button></div></div>';
+    '<button class="btn ghost wide" style="margin-top:10px" data-act="auth-go" data-id="role">Daftar</button></div></div>';
 }
 function acctHTML(){
   var h='<div class="group" id="acct">';
@@ -2560,6 +2731,18 @@ document.addEventListener('click',function(e){
     case 'quick':e.stopPropagation();logWorkout(id,state.sel);if(!$('#sheet-root .sheet.part')){}else closeSheet();break;
     case 'log-close':logWorkout(id,state.sel);closeSheet();break;
     case 'del-entry':removeEntry(state.sel,id);closeSheet();break;
+    case 'pf-photo':var pfi=$('#pfile');if(pfi)pfi.click();break;
+    case 'pf-edit':openProfEdit();break;
+    case 'pf-sex':PFS=(PFS===id)?'':id;var sx0=$('#pfsex');if(sx0)sx0.innerHTML=pfSexChips();break;
+    case 'pf-save':saveProfEdit();break;
+    case 'pf-rmphoto':state.prof.photo='';pfSave();closeSheet();toast('Foto dihapus');render();break;
+    case 'pf-target':openTargetEdit();break;
+    case 'pf-tsave':saveTargetEdit();break;
+    case 'pf-pw':openPwSheet();break;
+    case 'pf-pwsave':savePw();break;
+    case 'pf-gear':openGear();break;
+    case 'pf-clear':pfArm(b,function(){state.log={};save();state.sel=TODAY;closeSheet();toast('Semua catatan dihapus');render()});break;
+    case 'pf-reset':pfArm(b,function(){state.goal=700;state.name='Raka';state.targets={strength:40,cardio:45,mobility:30};state.log=seed();save();state.sel=TODAY;closeSheet();toast('Data contoh dipulihkan');render()});break;
     case 'close':closeSheet();break;
     case 'filter':state.filter=id;render();break;
     case 'session':startSession(id);break;
